@@ -109,14 +109,11 @@ func (h *Handler) LoginSubmit(w http.ResponseWriter, r *http.Request) error {
 
 **Solução:**
 ```yaml
-http:
-  services:
-    goth-svc:
-      loadBalancer:
-        healthCheck:
-          path: "/health"
-          interval: "10s"
-          timeout: "5s"
+# docker-compose.yml
+labels:
+  - "traefik.http.services.goth.loadbalancer.healthcheck.path=/health"
+  - "traefik.http.services.goth.loadbalancer.healthcheck.interval=30s"
+  - "traefik.http.services.goth.loadbalancer.healthcheck.timeout=10s"
 ```
 
 **Status:** ✅ Implementado

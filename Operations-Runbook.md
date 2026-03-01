@@ -154,17 +154,95 @@ curl -f http://localhost:8080/health
 
 **Diagnosis:**
 ```bash
-ps aux | grep goth
-netstat -tlnp | grep 8080
-journalctl -u goth -n 100
+# Check app container
+docker-compose ps
+
+# Check Traefik logs
+docker logs goth-traefik
+
+# Check app logs
+docker logs goth-app
+
+# Inspect Traefik dynamic config
+docker exec goth-traefik cat /etc/traefik/dynamic/*.yml
 ```
 
 **Resolution:**
 ```bash
-sudo systemctl restart goth
-# If persists:
-sudo cp /opt/goth/goth.backup /opt/goth/goth
-sudo systemctl restart goth
+# Restart app
+docker-compose restart app
+
+# If persists, check Traefik routing
+docker exec goth-traefik traefik healthcheck
+
+# Verify SSL certificates
+docker exec goth-traefik cat /acme.json | jq
+```
+
+---
+
+### 10. SSL Certificate Issues
+
+**Symptoms:**
+- Browser showing SSL warnings
+- Traefik logs with ACME errors
+- Certificate expiration alerts
+
+**Diagnosis:**
+```bash
+# Check certificate status
+docker exec goth-traefik cat /acme.json | jq '.letsencrypt.Certificates[] | .domain, .certificate, .key'
+
+# Check Traefik logs for ACME errors
+docker logs goth-traefik | grep -i "acme\|certificate\|letsencrypt"
+
+# Verify domain DNS
+dig seudominio.com
+```
+
+**Resolution:**
+```bash
+# Force certificate renewal
+docker-compose restart traefik
+
+# If persists, delete acme.json and restart (will regenerate)
+docker-compose stop traefik
+rm docker/traefik/acme.json
+docker-compose up -d traefik
+
+# Check rate limits: https://letsencrypt.org/docs/rate-limits/
+```
+
+---
+
+### 11. Traefik Configuration Issues
+
+**Symptoms:**
+- Routes not working
+- 404 errors
+- Middlewares not applied
+
+**Diagnosis:**
+```bash
+# Check Traefik dashboard
+curl -H "Host: traefik.localhost" http://localhost:8080/api/http/routers
+
+# Validate configuration
+docker exec goth-traefik traefik healthcheck
+
+# Check dynamic config files
+docker exec goth-traefik ls -la /etc/traefik/dynamic/
+docker exec goth-traefik cat /etc/traefik/dynamic/*.yml
+```
+
+**Resolution:**
+```bash
+# Reload Traefik configuration
+docker-compose restart traefik
+
+# Rollback configuration change
+git checkout docker/traefik/traefik.yml
+docker-compose restart traefik
 ```
 
 ---

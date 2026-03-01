@@ -259,6 +259,14 @@ goth/
 │   │   └── secrets/         # Secret management
 │   └── view/                # UI layer (Templ)
 ├── migrations/              # Database migrations
+├── docker/                  # Docker infrastructure
+│   ├── docker-compose.yml   # Main compose file
+│   ├── docker-compose.dev.yml  # Development overrides
+│   ├── traefik/             # Traefik configuration
+│   │   ├── traefik.yml      # Static config
+│   │   └── dynamic/         # Dynamic config (middlewares)
+│   ├── app/                 # App Dockerfile
+│   └── otel/                # Observability stack
 ├── test/
 │   ├── benchmarks/          # Performance benchmarks
 │   ├── integration/         # Integration tests
@@ -266,6 +274,23 @@ goth/
 ├── web/static/              # Static assets (CSS, JS, images)
 └── storage/                 # File persistence (local)
 ```
+
+### Infrastructure
+
+**Traefik v3** - Reverse proxy padrão:
+- SSL/TLS automático via Let's Encrypt
+- HTTP → HTTPS redirect
+- Rate limiting
+- Security headers
+- Health checks
+- Compression
+
+**Observability Stack:**
+- Prometheus - Metrics
+- Grafana - Dashboards
+- Loki - Logs aggregation
+- Tempo - Distributed tracing
+- OpenTelemetry Collector - Telemetry pipeline
 
 ### GOTH Philosophy
 

@@ -89,6 +89,27 @@ Abra seu browser em:
 - **Metrics**: http://localhost:8080/metrics
 - **Health**: http://localhost:8080/health
 
+### Docker Compose (Opcional)
+
+Para rodar com a stack completa de observabilidade e Traefik:
+
+```bash
+# Desenvolvimento
+docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+
+# Produção
+docker-compose up -d
+```
+
+**Serviços disponíveis:**
+- **App**: http://localhost:8080
+- **Traefik Dashboard**: http://localhost:8080 (apenas dev)
+- **Grafana**: http://localhost:3001
+- **Prometheus**: http://localhost:9090
+- **Tempo (Traces)**: http://localhost:3200
+- **Loki (Logs)**: http://localhost:3100
+- **Mailhog**: http://localhost:1025 (SMTP), http://localhost:8025 (UI)
+
 ---
 
 ## Comandos Essenciais

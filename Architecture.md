@@ -153,13 +153,16 @@ goth/
 ┌─────────────┐
 │   Client    │
 └──────┬──────┘
-       │ HTTP Request
+       │ HTTPS Request
        ▼
 ┌─────────────────────────────────┐
 │      Traefik (Reverse Proxy)    │
+│  - SSL/TLS Termination          │
 │  - Rate Limiting                │
-│  - SSL Termination              │
 │  - Health Checks                │
+│  - HTTP → HTTPS Redirect        │
+│  - Security Headers             │
+│  - Compression                  │
 └──────────────┬──────────────────┘
                │
                ▼

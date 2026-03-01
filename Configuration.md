@@ -57,6 +57,9 @@ nano .env
 | `GOOGLE_CLIENT_SECRET` | OAuth Google Client Secret | - |
 | `APP_ENV` | Ambiente (dev/staging/prod) | `dev` |
 | `PORT` | Porta do servidor | `8080` |
+| `TRAEFIK_DASHBOARD_HOST` | Host do dashboard Traefik | `traefik.localhost` |
+| `TRAEFIK_DASHBOARD_AUTH` | Auth do dashboard (htpasswd) | - |
+| `APP_DOMAIN` | Domínio da aplicação | `localhost` |
 
 ### Exemplo .env (Desenvolvimento)
 
@@ -84,6 +87,11 @@ ASAAS_HMAC_SECRET=
 # OAuth Google (opcional)
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
+
+# Traefik (desenvolvimento)
+TRAEFIK_DASHBOARD_HOST=traefik.localhost
+TRAEFIK_DASHBOARD_AUTH=
+APP_DOMAIN=localhost
 ```
 
 ### Exemplo .env (Produção)
@@ -112,6 +120,12 @@ ASAAS_HMAC_SECRET=$(openssl rand -hex 32)
 # OAuth Google
 GOOGLE_CLIENT_ID=seu_client_id
 GOOGLE_CLIENT_SECRET=seu_client_secret
+
+# Traefik (produção)
+TRAEFIK_DASHBOARD_HOST=traefik.seudominio.com
+TRAEFIK_DASHBOARD_AUTH=$(htpasswd -nb usuario senha | base64)
+APP_DOMAIN=seudominio.com
+LETSENCRYPT_EMAIL=seu@email.com
 ```
 
 ---

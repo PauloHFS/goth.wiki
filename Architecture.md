@@ -62,45 +62,51 @@ Background jobs com:
 ## Estrutura de Diretórios
 
 ```
-internal/
-├── cmd/                          # Entry points (server, CLI)
-├── contextkeys/                  # Context keys type-safe
-├── db/                           # SQLC generated + migrations
-├── features/                     # Feature modules (coesão alta)
-│   ├── admin/                    # Admin dashboard
-│   ├── auth/                     # Autenticação (OAuth, email, password)
-│   ├── billing/                  # Pagamentos (Asaas integration)
-│   ├── jobs/                     # Worker queue + DLQ
-│   │   ├── repository.go         # Package: jobs (DB operations)
-│   │   └── worker/               # Package: worker (processing)
-│   │       ├── processor.go
-│   │       ├── circuit_breaker.go
-│   │       └── ...
-│   ├── sse/                      # Real-time (Server-Sent Events)
-│   ├── user/                     # Gestão de usuários
-│   └── webhook/                  # Webhook handling
-├── platform/                     # Shared infrastructure (transversal)
-│   ├── config/                   # Configuração multi-ambiente
-│   ├── featureflags/             # Feature flags management
-│   ├── http/                     # HTTP handlers + middleware
-│   │   └── middleware/
-│   │       ├── auth.go
-│   │       ├── logger.go
-│   │       ├── ratelimit.go
-│   │       └── security.go
-│   ├── httpclient/               # HTTP client com circuit breaker
-│   ├── i18n/                     # Internacionalização
-│   ├── logging/                  # Logging estruturado (slog)
-│   ├── mailer/                   # SMTP com circuit breaker
-│   ├── metrics/                  # Prometheus collectors
-│   ├── observability/            # Observabilidade
-│   │   ├── audit/                # Audit logging
-│   │   └── tracing/              # OpenTelemetry
-│   └── secrets/                  # Secret management com hot reload
-├── policies/                     # Business policies
-├── routes/                       # Route definitions
-├── validator/                    # Validation wrappers
-└── view/                         # UI layer (Templ templates)
+goth/
+├── cmd/api/                          # Entry point da aplicação
+├── docs/                             # Swagger docs
+├── internal/
+│   ├── cmd/                          # CLI commands (db.go, server.go, user.go)
+│   ├── contextkeys/                  # Context keys type-safe
+│   ├── db/                           # SQLC generated + migrations
+│   ├── features/                     # Feature modules (coesão alta)
+│   │   ├── admin/                    # Admin dashboard
+│   │   ├── auth/                     # Autenticação (OAuth, email, password)
+│   │   ├── billing/                  # Pagamentos (Asaas integration)
+│   │   ├── jobs/                     # Worker queue + DLQ
+│   │   │   ├── repository.go         # Package: jobs (DB operations)
+│   │   │   └── worker/               # Package: worker (processing)
+│   │   ├── sse/                      # Real-time (Server-Sent Events)
+│   │   ├── user/                     # Gestão de usuários
+│   │   └── webhook/                  # Webhook handling
+│   ├── platform/                     # Shared infrastructure (transversal)
+│   │   ├── cache/                    # Cache layer (LRU)
+│   │   ├── config/                   # Configuração multi-ambiente
+│   │   ├── dbutil/                   # Database utilities
+│   │   ├── featureflags/             # Feature flags management
+│   │   ├── http/                     # HTTP handlers + middleware
+│   │   │   └── middleware/
+│   │   │       ├── auth.go
+│   │   │       ├── logger.go
+│   │   │       ├── ratelimit.go
+│   │   │       └── security.go
+│   │   ├── httpclient/               # HTTP client com circuit breaker
+│   │   ├── i18n/                     # Internacionalização
+│   │   ├── logging/                  # Logging estruturado (slog)
+│   │   ├── mailer/                   # SMTP com circuit breaker
+│   │   ├── metrics/                  # Prometheus collectors
+│   │   ├── observability/            # Observabilidade
+│   │   │   ├── audit/                # Audit logging
+│   │   │   └── tracing/              # OpenTelemetry
+│   │   └── secrets/                  # Secret management com hot reload
+│   ├── policies/                     # Business policies
+│   ├── routes/                       # Route definitions
+│   ├── validator/                    # Validation wrappers
+│   └── view/                         # UI layer (Templ templates)
+├── migrations/                       # Database migrations
+├── docker/                           # Docker infrastructure
+├── test/                             # Testes (benchmarks, integration, e2e)
+└── web/static/                       # Assets estáticos
 ```
 
 ---
@@ -321,13 +327,13 @@ Service → SSE Broker → Client (via EventSource)
 
 ## Próximos Passos
 
-1. [Development](03-Development) - Guia de desenvolvimento
-2. [Configuration](04-Configuration) - Configuração detalhada
-3. [Deployment](05-Deployment) - Deploy em produção
+1. [Development Guide](Development-Guide) - Guia de desenvolvimento
+2. [Configuration](Configuration) - Configuração detalhada
+3. [Deployment](Deployment) - Deploy em produção
 
 ---
 
 **Referências:**
-- [Getting Started](01-Getting-Started)
-- [SQLite Limits](06-SQLite-Limits)
-- [Production Ready](10-Production-Ready)
+- [Getting Started](Getting-Started)
+- [SQLite Limits](SQLite-Limits)
+- [Production Ready](Production-Ready)

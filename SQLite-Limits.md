@@ -129,4 +129,4 @@ FROM pragma_page_count(), pragma_page_size();
 
 ---
 
-**Referências:** [Architecture](02-Architecture), [Deployment](05-Deployment)
+**Referências:** [Architecture](Architecture), [Deployment](Deployment)

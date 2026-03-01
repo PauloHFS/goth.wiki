@@ -153,7 +153,9 @@ goth/
 │   │   ├── jobs/            # Worker + DLQ
 │   │   └── sse/             # Real-time
 │   ├── platform/            # Shared infrastructure
+│   │   ├── cache/           # Cache layer
 │   │   ├── config/          # Configuração
+│   │   ├── dbutil/          # Database utilities
 │   │   ├── featureflags/    # Feature flags
 │   │   ├── http/            # HTTP + middleware
 │   │   ├── logging/         # Logging estruturado
@@ -161,7 +163,7 @@ goth/
 │   │   └── secrets/         # Secret management
 │   └── view/                # Templates Templ
 ├── migrations/              # Database migrations
-├── otel/                    # Observabilidade
+├── docker/                  # Docker infrastructure
 ├── test/                    # Testes
 └── web/static/              # Assets estáticos
 ```
@@ -231,10 +233,10 @@ Acesse: http://localhost:8080/hello?name=SeuNome
 
 ## Próximos Passos
 
-1. [Architecture](02-Architecture) - Entenda a arquitetura GOTH
-2. [Development](03-Development) - Guia completo de desenvolvimento
-3. [Configuration](04-Configuration) - Configuração detalhada
-4. [API Reference](08-API-Reference) - Documentação da API
+1. [Architecture](Architecture) - Entenda a arquitetura GOTH
+2. [Development Guide](Development-Guide) - Guia completo de desenvolvimento
+3. [Configuration](Configuration) - Configuração detalhada
+4. [API Reference](API-Reference) - Documentação da API
 
 ---
 

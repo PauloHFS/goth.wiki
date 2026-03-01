@@ -17,11 +17,11 @@ GOTH é um boilerplate production-ready para desenvolvimento web moderno com foc
 
 | Para Quem | Comece Por |
 |-----------|------------|
-| **Novos usuários** | [Getting Started](01-Getting-Started) |
-| **Desenvolvedores** | [Development Guide](03-Development) |
-| **Arquitetos** | [Architecture](02-Architecture) |
-| **DevOps** | [Deployment](05-Deployment) |
-| **Contribuidores** | [Contributing](09-Contributing) |
+| **Novos usuários** | [Getting Started](Getting-Started) |
+| **Desenvolvedores** | [Development Guide](Development-Guide) |
+| **Arquitetos** | [Architecture](Architecture) |
+| **DevOps** | [Deployment](Deployment) |
+| **Contribuidores** | [Contributing](Contributing) |
 
 ---
 
@@ -46,27 +46,27 @@ GOTH é um boilerplate production-ready para desenvolvimento web moderno com foc
 | Estilos | Tailwind CSS v4 |
 | Tempo Real | SSE (Server-Sent Events) |
 | Jobs | Custom Worker + Dead Letter Queue |
-| Observabilidade | Prometheus + Grafana + Tempo + Loki |
+| Observabilidade | Prometheus + Grafana + Loki + Tempo |
 
 ---
 
 ## Estrutura da Wiki
 
 ### Fundamentos
-- [Getting Started](01-Getting-Started) - Instalação e primeiros passos
-- [Architecture](02-Architecture) - Arquitetura e filosofia GOTH
-- [Configuration](04-Configuration) - Configuração detalhada
+- [Getting Started](Getting-Started) - Instalação e primeiros passos
+- [Architecture](Architecture) - Arquitetura e filosofia GOTH
+- [Configuration](Configuration) - Configuração detalhada
 
 ### Desenvolvimento
-- [Development Guide](03-Development) - Setup, testes, debugging
-- [API Reference](08-API-Reference) - Documentação da API
-- [Contributing](09-Contributing) - Como contribuir
+- [Development Guide](Development-Guide) - Setup, testes, debugging
+- [API Reference](API-Reference) - Documentação da API
+- [Contributing](Contributing) - Como contribuir
 
 ### Produção
-- [Deployment](05-Deployment) - Deploy em produção
-- [SQLite Limits](06-SQLite-Limits) - Quando usar SQLite
-- [Runbook](07-Runbook) - Operações e incidentes
-- [Production Ready](10-Production-Ready) - Implementações completas
+- [Deployment](Deployment) - Deploy em produção
+- [SQLite Limits](SQLite-Limits) - Quando usar SQLite
+- [Operations Runbook](Operations-Runbook) - Operações e incidentes
+- [Production Ready](Production-Ready) - Implementações completas
 
 ---
 
@@ -103,4 +103,4 @@ MIT License - veja [LICENSE](https://github.com/PauloHFS/goth/blob/main/LICENSE)
 
 ---
 
-**Próxima leitura**: [Getting Started](01-Getting-Started)
+**Próxima leitura**: [Getting Started](Getting-Started)

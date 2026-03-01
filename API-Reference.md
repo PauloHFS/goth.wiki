@@ -1,94 +1,180 @@
+# API Reference
+
 Documentação prática da API GOTH Stack.
 
+> **Note:** For complete OpenAPI documentation, visit http://localhost:8080/swagger/index.html
+
 ---
 
-## Autenticação
+## Authentication Routes
 
-### Registro de Usuário
+### Register Form
 
 ```bash
-curl -X POST http://localhost:8080/register \
+GET /register
+```
+
+**Response:** HTML registration form
+
+---
+
+### Register User
+
+```bash
+POST /register \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -H "X-CSRF-Token: <CSRF_TOKEN>" \
   -d "email=usuario@exemplo.com" \
   -d "password=SenhaForte123"
 ```
 
-**Resposta de Sucesso (302 Redirect):**
-```
-Location: /dashboard
-```
+**Response (Success):** 303 Redirect to `/login?message=Conta criada!`
+
+**Response (Error):** 200 with registration form HTML and error message
 
 ---
 
-### Login
+### Login Form
 
 ```bash
-curl -X POST http://localhost:8080/login \
+GET /login
+```
+
+**Response:** HTML login form
+
+---
+
+### Login User
+
+```bash
+POST /login \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -H "X-CSRF-Token: <CSRF_TOKEN>" \
   -d "email=usuario@exemplo.com" \
   -d "password=SenhaForte123"
 ```
 
-**Resposta:** Define cookie de sessão e redireciona para dashboard.
+**Response (Success):** 303 Redirect to `/dashboard`
 
----
-
-### Login com Google OAuth
-
-```bash
-# 1. Redirecionar usuário para:
-GET http://localhost:8080/auth/google
-
-# 2. Após autorização, Google redireciona para:
-GET http://localhost:8080/auth/google/callback?code=<AUTH_CODE>&state=<STATE>
-```
+**Response (Error):** 200 with login form HTML and error message
 
 ---
 
 ### Logout
 
 ```bash
-curl -X POST http://localhost:8080/logout \
-  -H "Cookie: session=<SESSION_TOKEN>"
+POST /logout
 ```
+
+**Response:** 303 Redirect to `/login`
 
 ---
 
-## Pagamentos (Asaas)
-
-### Criar Cobrança (Pix)
+### Forgot Password Form
 
 ```bash
-curl -X POST http://localhost:8080/api/payments \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer <SESSION_TOKEN>" \
-  -d '{
-    "customerId": "cus_123456",
-    "amount": 99.90,
-    "billingType": "PIX",
-    "dueDate": "2026-03-01"
-  }'
+GET /forgot-password
 ```
 
-**Resposta:**
-```json
-{
-  "id": "pay_abc123",
-  "invoiceUrl": "https://www.asaas.com/c/pay_abc123",
-  "pixQrCode": "00020101021226950014br.gov.bcb.pix...",
-  "pixCopyPaste": "00020101021226950014br.gov.bcb.pix...",
-  "status": "PENDING"
-}
-```
+**Response:** HTML forgot password form
 
 ---
 
-### Webhook Asaas
+### Request Password Reset
 
 ```bash
-curl -X POST http://localhost:8080/webhooks/asaas \
+POST /forgot-password \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "email=usuario@exemplo.com"
+```
+
+**Response:** 200 with confirmation message ("Se o e-mail existir, um link será enviado")
+
+---
+
+### Reset Password Form
+
+```bash
+GET /reset-password?token=<RESET_TOKEN>
+```
+
+**Response:** HTML reset password form
+
+---
+
+### Reset Password
+
+```bash
+POST /reset-password \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "token=<RESET_TOKEN>" \
+  -d "password=NovaSenha123"
+```
+
+**Response (Success):** 303 Redirect to `/login?message=Senha alterada com sucesso`
+
+---
+
+### Verify Email
+
+```bash
+GET /verify-email?token=<VERIFICATION_TOKEN>
+```
+
+**Response (Success):** 303 Redirect to `/login?message=E-mail verificado com sucesso`
+
+**Response (Error):** 303 Redirect to `/login?error=token_expirado`
+
+---
+
+## OAuth Routes
+
+### Google Login
+
+```bash
+GET /auth/google
+```
+
+**Response:** 302 Redirect to Google OAuth consent screen
+
+---
+
+### Google Callback
+
+```bash
+GET /auth/google/callback?code=<AUTH_CODE>&state=<STATE>
+```
+
+**Response:** 303 Redirect to `/dashboard` (on success)
+
+---
+
+## Payment Routes (Asaas)
+
+### Checkout Subscribe
+
+```bash
+GET /checkout/subscribe
+```
+
+**Response:** HTML checkout page
+
+---
+
+### Checkout Success
+
+```bash
+GET /checkout/success
+```
+
+**Response:** HTML success page
+
+---
+
+### Asaas Webhook
+
+```bash
+POST /webhooks/asaas \
   -H "Content-Type: application/json" \
   -H "X-Asaas-Signature: <WEBHOOK_SIGNATURE>" \
   -d '{
@@ -101,151 +187,48 @@ curl -X POST http://localhost:8080/webhooks/asaas \
   }'
 ```
 
+**Response:** 200 OK
+
 ---
 
-## Endpoints de Sistema
+## System Endpoints
 
 ### Health Check
 
 ```bash
-curl http://localhost:8080/health
+GET /health
 ```
 
-**Resposta:**
+**Response:**
 ```json
 {
   "status": "ok",
   "database": "connected",
-  "timestamp": "2026-02-25T10:30:00Z"
+  "timestamp": "2026-02-28T14:00:00Z"
 }
-```
-
-### Métricas (Prometheus)
-
-```bash
-curl http://localhost:8080/metrics
 ```
 
 ---
 
-## Feature Flags API
-
-### Listar Feature Flags
+### Metrics (Prometheus)
 
 ```bash
-curl http://localhost:8080/api/feature-flags
+GET /metrics
 ```
 
-### Check Feature Flag
-
-```bash
-curl http://localhost:8080/api/feature-flags/check/{name}
-```
-
-### Toggle Feature Flag
-
-```bash
-curl -X POST http://localhost:8080/api/feature-flags/{id}/toggle
-```
+**Response:** Prometheus metrics format
 
 ---
 
-## Logging API
+## Dashboard
 
-### Get Log Level
-
-```bash
-curl http://localhost:8080/api/log-level
-```
-
-**Resposta:**
-```json
-{
-  "level": "info"
-}
-```
-
-### Set Log Level
+### Dashboard
 
 ```bash
-curl -X PUT http://localhost:8080/api/log-level \
-  -H "Content-Type: application/json" \
-  -d '{"level": "debug"}'
+GET /dashboard
 ```
 
----
-
-## Secrets API
-
-### Get Status
-
-```bash
-curl http://localhost:8080/api/secrets/status
-```
-
-### Reload Secrets
-
-```bash
-curl -X POST http://localhost:8080/api/secrets/reload
-```
-
-### Rotate Secret
-
-```bash
-curl -X POST http://localhost:8080/api/secrets/rotate \
-  -H "Content-Type: application/json" \
-  -d '{"type": "session_secret"}'
-```
-
----
-
-## Exemplos com JavaScript/Fetch
-
-### Registro
-
-```javascript
-async function register(email, password) {
-  const csrfResponse = await fetch('/register');
-  const csrfToken = await extractCSRFToken(csrfResponse);
-
-  const formData = new URLSearchParams();
-  formData.append('email', email);
-  formData.append('password', password);
-
-  const response = await fetch('/register', {
-    method: 'POST',
-    headers: {
-      'X-CSRF-Token': csrfToken,
-      'Content-Type': 'application/x-www-form-urlencoded'
-    },
-    body: formData
-  });
-
-  return response.ok;
-}
-```
-
-### Criar Cobrança Pix
-
-```javascript
-async function createPixCharge(amount, customerId) {
-  const response = await fetch('/api/payments', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${getSessionToken()}`
-    },
-    body: JSON.stringify({
-      customerId,
-      amount,
-      billingType: 'PIX',
-      dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
-    })
-  });
-
-  return response.json();
-}
-```
+**Response:** HTML dashboard (requires authentication)
 
 ---
 
@@ -255,7 +238,6 @@ async function createPixCharge(amount, customerId) {
 |--------|-----------|
 | `X-CSRF-Token` | Token CSRF para requisições state-changing |
 | `X-Tenant-ID` | ID do tenant (para multi-tenancy) |
-| `Authorization` | Bearer token (session) |
 | `Cookie` | Session cookie |
 
 ---
@@ -264,8 +246,9 @@ async function createPixCharge(amount, customerId) {
 
 | Código | Significado |
 |--------|--------------|
-| 200 | Sucesso |
-| 302 | Redirect (login, OAuth) |
+| 200 | Sucesso (form with message) |
+| 302 | Redirect (OAuth) |
+| 303 | Redirect (form submissions) |
 | 400 | Bad Request |
 | 401 | Não autenticado |
 | 403 | Proibido (CSRF invalid) |
@@ -280,12 +263,13 @@ async function createPixCharge(amount, customerId) {
 # Configuração mínima
 export APP_ENV=dev
 export SESSION_SECRET=sua-chave-secreta-aqui
-export DATABASE_URL=./goth.db
+export DATABASE_URL=./goth.db?_journal_mode=WAL&_busy_timeout=5000
 
 # Asaas (obrigatório em produção)
 export ASAAS_API_KEY=seu_api_key
 export ASAAS_ENVIRONMENT=production
 export ASAAS_WEBHOOK_TOKEN=seu_webhook_token
+export ASAAS_HMAC_SECRET=seu_hmac_secret
 
 # OAuth Google
 export GOOGLE_CLIENT_ID=seu_client_id
@@ -310,6 +294,19 @@ A documentação completa está disponível em:
 
 ---
 
+## Rate Limiting
+
+Endpoints de autenticação possuem rate limiting:
+
+| Endpoint | Limit |
+|----------|-------|
+| `POST /register` | 0.1 req/s |
+| `POST /login` | 0.1 req/s |
+| `POST /forgot-password` | 0.1 req/s |
+| `POST /reset-password` | 0.1 req/s |
+
+---
+
 **Referências:**
-- [Configuration](04-Configuration)
-- [Development](03-Development)
+- [Configuration](Configuration)
+- [Development Guide](Development-Guide)

@@ -1,3 +1,5 @@
+# Development Guide
+
 Guia completo para desenvolvimento com GOTH Stack.
 
 ---
@@ -6,7 +8,7 @@ Guia completo para desenvolvimento com GOTH Stack.
 
 ### 1. Instale Ferramentas
 
-O projeto usa Go 1.24+ tool system. Ferramentas são gerenciadas via `go.mod`:
+O projeto usa Go 1.25+ tool system. Ferramentas são gerenciadas via `go.mod`:
 
 ```bash
 # Instalar ferramentas manualmente (opcional)
@@ -74,18 +76,18 @@ pre-commit:
     generate:
       run: make generate
     lint:
-      run: golangci-lint run --timeout=5m
+      run: go tool golangci-lint run --fix
     test:
-      run: go test -tags fts5 ./internal/...
+      run: go test -tags fts5 -short ./internal/...
 
 pre-push:
   commands:
-    build:
-      run: go build -tags fts5 ./cmd/api
-    vet:
-      run: go vet ./...
-    sec:
+    vuln-check:
       run: go tool govulncheck ./...
+    test:
+      run: go test -tags fts5 -race ./internal/... ./cmd/...
+    build:
+      run: go build -o /dev/null ./...
 ```
 
 ### Comandos Manuais
@@ -165,6 +167,9 @@ import "github.com/PauloHFS/goth/internal/view/pages"
 
 func (h *Handler) Hello(w http.ResponseWriter, r *http.Request) {
     name := r.URL.Query().Get("name")
+    if name == "" {
+        name = "World"
+    }
     templ.Handler(pages.Hello(name)).ServeHTTP(w, r)
 }
 ```
@@ -275,19 +280,6 @@ make test-e2e
 npx playwright install --with-deps chromium
 ```
 
-**Exemplo:**
-
-```go
-func TestLogin(t *testing.T) {
-    page := playwright.Browser.NewPage()
-    page.Goto("http://localhost:8080/login")
-    page.Fill("#email", "admin@example.com")
-    page.Fill("#password", "password123")
-    page.Click("button[type=submit]")
-    page.WaitForURL("/dashboard")
-}
-```
-
 ---
 
 ## Benchmarks
@@ -374,42 +366,6 @@ func (r *repository) GetByID(ctx context.Context, id int64) (db.User, error) {
     return user, nil
 }
 ```
-
----
-
-## Code Style
-
-### Go
-
-```bash
-# Formatar
-gofmt -s -w .
-
-# Lint
-make lint
-```
-
-**Regras:**
-- Use `gofmt` sempre
-- Errors explícitos (sem `_`)
-- Wrap errors com contexto
-- Testes junto com código (`*_test.go`)
-
-### Frontend
-
-```bash
-# Format Tailwind
-npx prettier --write "web/**/*.css"
-
-# Lint (se configurado)
-npm run lint
-```
-
-### Templates
-
-- Componentes pequenos (< 100 linhas)
-- Props type-safe
-- Sem JavaScript inline (use HTMX)
 
 ---
 
@@ -501,13 +457,13 @@ make dev-reset
 
 ## Próximos Passos
 
-1. [Configuration](04-Configuration) - Configuração detalhada
-2. [API Reference](08-API-Reference) - Documentação da API
-3. [Contributing](09-Contributing) - Como contribuir
+1. [Configuration](Configuration) - Configuração detalhada
+2. [API Reference](API-Reference) - Documentação da API
+3. [Contributing](Contributing) - Como contribuir
 
 ---
 
 **Referências:**
-- [Getting Started](01-Getting-Started)
-- [Architecture](02-Architecture)
-- [Deployment](05-Deployment)
+- [Getting Started](Getting-Started)
+- [Architecture](Architecture)
+- [Deployment](Deployment)

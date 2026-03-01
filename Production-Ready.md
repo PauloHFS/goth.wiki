@@ -197,6 +197,6 @@ type UserWriter interface {
 ---
 
 **Referências:**
-- [Architecture](02-Architecture)
-- [Deployment](05-Deployment)
-- [Runbook](07-Runbook)
+- [Architecture](Architecture)
+- [Deployment](Deployment)
+- [Operations Runbook](Operations-Runbook)

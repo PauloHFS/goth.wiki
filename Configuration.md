@@ -397,43 +397,6 @@ logging:
 
 ---
 
-## Feature Flags
-
-### Configuração
-
-Feature flags são gerenciadas via API e banco de dados.
-
-**API Endpoints:**
-- `GET /api/feature-flags` - Listar todas
-- `POST /api/feature-flags` - Criar nova
-- `POST /api/feature-flags/{id}/toggle` - Toggle
-
-**Flags Padrão:**
-
-| Flag | Descrição | Default |
-|------|-----------|---------|
-| `dark_mode` | Tema escuro | false |
-| `new_dashboard` | Novo dashboard | false |
-| `beta_features` | Features beta | false |
-| `maintenance_mode` | Kill switch | false |
-| `rate_limit_strict` | Rate limit strict | false |
-| `oauth_google` | OAuth Google | true |
-| `billing_enabled` | Pagamentos | true |
-
-### Uso no Código
-
-```go
-// Check se feature está habilitada
-if ffManager.IsEnabled(ctx, "dark_mode", tenantID) {
-    // Enable dark mode UI
-}
-
-// Get metadata
-metadata := ffManager.GetMetadata(ctx, "new_dashboard", tenantID)
-```
-
----
-
 ## Segredos com Hot Reload
 
 ### Secret Manager
@@ -557,13 +520,13 @@ database:
 
 ## Próximos Passos
 
-1. [Deployment](05-Deployment) - Deploy em produção
-2. [Runbook](07-Runbook) - Operações e incidentes
-3. [Production Ready](10-Production-Ready) - Implementações completas
+1. [Deployment](Deployment) - Deploy em produção
+2. [Operations Runbook](Operations-Runbook) - Operações e incidentes
+3. [Production Ready](Production-Ready) - Implementações completas
 
 ---
 
 **Referências:**
-- [Getting Started](01-Getting-Started)
-- [Architecture](02-Architecture)
-- [SQLite Limits](06-SQLite-Limits)
+- [Getting Started](Getting-Started)
+- [Architecture](Architecture)
+- [SQLite Limits](SQLite-Limits)

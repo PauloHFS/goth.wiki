@@ -97,8 +97,8 @@ This executes:
 - Run: `gofmt -s -w .`
 
 **Linting:**
-- Project uses `golangci-lint` with custom configuration
-- Run: `make lint` or `golangci-lint run --timeout=5m`
+- Project uses `go vet` and `gofmt` for code quality
+- Run: `make lint` (executa `go vet` + check de formatação)
 
 **Error handling:**
 - Always check errors explicitly
@@ -315,7 +315,7 @@ All contributions should align with the five pillars:
 | Run benchmarks | `make bench` |
 | Generate code | `make generate` |
 | Build binary | `make build` |
-| Run linter | `make lint` |
+| Run linter | `make lint` (go vet + gofmt) |
 | Run migrations | `make migrate` |
 | Reset database | `make dev-reset` |
 | Check coverage | `make test-cover` |

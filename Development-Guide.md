@@ -76,7 +76,7 @@ pre-commit:
     generate:
       run: make generate
     lint:
-      run: go tool golangci-lint run --fix
+      run: go vet ./...
     test:
       run: go test -tags fts5 -short ./internal/...
 

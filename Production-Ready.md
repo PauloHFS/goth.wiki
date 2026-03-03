@@ -173,15 +173,17 @@ type UserWriter interface {
 
 | Check | Status |
 |-------|--------|
-| golangci-lint | ✅ 0 warnings |
-| go build | ✅ OK |
 | go vet | ✅ 0 warnings |
+| gofmt | ✅ All files formatted |
+| go build | ✅ OK |
 | Testes internos | ✅ Pass |
 | Foreign keys | ✅ Habilitadas |
 | Health check | ✅ Configurado |
 | Circuit breaker metrics | ✅ Visíveis |
 | CQS | ✅ Implementado |
 | CSP Nonce | ✅ Implementado |
+
+**Nota:** golangci-lint foi removido em Fevereiro/2026 devido à incompatibilidade com Go 1.25. O projeto usa `go vet` + `gofmt` para linting.
 
 ---
 

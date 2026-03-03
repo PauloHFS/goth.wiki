@@ -29,10 +29,13 @@ GOTH é um boilerplate production-ready para desenvolvimento web moderno com foc
 
 | Check | Status |
 |-------|--------|
-| Build | ![Build](https://img.shields.io/github/actions/workflow/status/PauloHFS/goth/ci.yml?label=build) |
-| Tests | ![Tests](https://img.shields.io/github/actions/workflow/status/PauloHFS/goth/ci.yml?label=tests) |
-| Lint | ![Lint](https://img.shields.io/badge/lint-passing-brightgreen) |
+| CI Jobs | ![CI](https://img.shields.io/github/actions/workflow/status/PauloHFS/goth/ci.yml?label=CI) |
+| Build | ![Build](https://img.shields.io/github/actions/workflow/status/PauloHFS/goth/ci.yml?label=build&logo=github) |
+| Tests | ![Tests](https://img.shields.io/github/actions/workflow/status/PauloHFS/goth/ci.yml?label=tests&logo=github) |
+| Security | ![Security](https://img.shields.io/github/actions/workflow/status/PauloHFS/goth/ci.yml?label=security&logo=github) |
 | Production | ![Status](https://img.shields.io/badge/status-production--ready-brightgreen) |
+
+**CI Jobs:** `test` | `lint` (go vet + gofmt) | `security` (gosec + govulncheck) | `build` | `docker`
 
 ---
 

@@ -47,9 +47,11 @@ GOTH é um boilerplate production-ready para desenvolvimento web moderno com foc
 | Banco de Dados | SQLite (WAL, FTS5, Foreign Keys) |
 | Frontend | Templ + HTMX |
 | Estilos | Tailwind CSS v4 |
-| Tempo Real | SSE (Server-Sent Events) |
+| Tempo Real | SSE (Server-Sent Events) + WebSockets |
 | Jobs | Custom Worker + Dead Letter Queue |
 | Observabilidade | Prometheus + Grafana + Loki + Tempo |
+| API Versioning | v1 (/api/v1/) |
+| Cache | weak.Pointer (Go 1.24+) |
 
 ---
 

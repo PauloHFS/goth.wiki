@@ -172,9 +172,10 @@ goth/
 │  2. RequestID (correlation)     │
 │  3. Logger (structured)         │
 │  4. Locale (i18n)               │
-│  5. CSRF Protection             │
-│  6. Session Manager             │
-│  7. Tenant Extractor            │
+│  5. CORS (configurable)         │
+│  6. CSRF Protection             │
+│  7. Session Manager             │
+│  8. Tenant Extractor            │
 └──────────────┬──────────────────┘
                │
                ▼
@@ -214,12 +215,13 @@ goth/
 | **Frontend** | Templ | SSR type-safe, componentes Go |
 | **Interatividade** | HTMX | HTML-over-the-wire, menos JS |
 | **Estilos** | Tailwind CSS v4 | Utility-first, JIT compilation |
-| **Tempo Real** | SSE Broker | Server-Sent Events nativo |
+| **Tempo Real** | SSE Broker + WebSockets | Server-Sent Events + WebSocket bidirecional |
 | **Jobs** | Custom Worker | Persistência transacional + DLQ |
 | **Metrics** | Prometheus | Standard de mercado |
 | **Logs** | Loki | Agregação eficiente |
 | **Traces** | Tempo | Distributed tracing |
 | **Dashboards** | Grafana | Visualização unificada |
+| **Cache** | weak.Pointer (Go 1.24+) | GC automático, sem memory leaks |
 
 ---
 

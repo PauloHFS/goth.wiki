@@ -382,14 +382,14 @@ sqlite3 /data/goth.db "
 
 **Diagnosis:**
 ```bash
-curl -s http://localhost:8080/api/feature-flags | jq .
+curl -s http://localhost:8080/api/v1/feature-flags | jq .
 sqlite3 /data/goth.db "SELECT name, enabled, updated_at FROM feature_flags WHERE updated_at > datetime('now', '-24 hours') ORDER BY updated_at DESC;"
 ```
 
 **Resolution:**
 ```bash
 # 1. Disable problematic flag immediately
-curl -X POST http://localhost:8080/api/feature-flags/{id}/toggle
+curl -localhost:8080X POST http:///api/v1/feature-flags/{id}/toggle
 
 # 2. Via SQL
 sqlite3 /data/goth.db "

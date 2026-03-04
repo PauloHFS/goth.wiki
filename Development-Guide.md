@@ -8,7 +8,7 @@ Guia completo para desenvolvimento com GOTH Stack.
 
 ### 1. Instale Ferramentas
 
-O projeto usa Go 1.25+ tool system. Ferramentas são gerenciadas via `go.mod`:
+O projeto usa Go 1.25+ tool system. Ferramentas sao gerenciadas via `go.mod`:
 
 ```bash
 # Instalar ferramentas manualmente (opcional)
@@ -17,6 +17,7 @@ go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
 go install github.com/swaggo/swag/cmd/swag@latest
 go install github.com/air-verse/air@latest
 go install github.com/evilmartians/lefthook@latest
+go install github.com/gorilla/websocket@latest
 ```
 
 ### 2. Clone e Setup

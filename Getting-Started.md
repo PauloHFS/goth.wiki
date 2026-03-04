@@ -88,6 +88,7 @@ Abra seu browser em:
 - **Swagger**: http://localhost:8080/swagger/index.html
 - **Metrics**: http://localhost:8080/metrics
 - **Health**: http://localhost:8080/health
+- **WebSocket**: ws://localhost:8080/ws
 
 ### Docker Compose (Opcional)
 
@@ -162,31 +163,33 @@ make vet          # Go vet
 
 ```
 goth/
-├── cmd/api/                 # Entry point da aplicação
-├── docs/                    # Swagger docs
+├── cmd/                      # Entry point da aplicacao
+├── docs/                     # Swagger docs
 ├── internal/
-│   ├── cmd/                 # Comandos CLI
-│   ├── contextkeys/         # Context keys type-safe
-│   ├── db/                  # SQLC generated
-│   ├── features/            # Feature modules
-│   │   ├── auth/            # Autenticação
+│   ├── cmd/                  # Comandos CLI
+│   ├── contextkeys/          # Context keys type-safe
+│   ├── db/                   # SQLC generated
+│   ├── features/             # Feature modules
+│   │   ├── auth/            # Autenticacao
 │   │   ├── billing/         # Pagamentos (Asaas)
 │   │   ├── jobs/            # Worker + DLQ
 │   │   └── sse/             # Real-time
-│   ├── platform/            # Shared infrastructure
-│   │   ├── cache/           # Cache layer
-│   │   ├── config/          # Configuração
-│   │   ├── dbutil/          # Database utilities
-│   │   ├── featureflags/    # Feature flags
+│   ├── platform/             # Shared infrastructure
+│   │   ├── config/          # Configuracao
+│   │   ├── featureflags/     # Feature flags
 │   │   ├── http/            # HTTP + middleware
+│   │   │   └── middleware/
+│   │   │       ├── cors.go
+│   │   │       └── ...
 │   │   ├── logging/         # Logging estruturado
 │   │   ├── metrics/         # Prometheus
-│   │   └── secrets/         # Secret management
+│   │   ├── secrets/         # Secret management
+│   │   └── websocket/       # WebSocket hub
 │   └── view/                # Templates Templ
-├── migrations/              # Database migrations
+├── migrations/               # Database migrations
 ├── docker/                  # Docker infrastructure
 ├── test/                    # Testes
-└── web/static/              # Assets estáticos
+└── web/                    # Assets estaticos
 ```
 
 ---

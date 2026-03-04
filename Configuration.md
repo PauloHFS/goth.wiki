@@ -248,6 +248,14 @@ environments:
       swagger: true
       metrics: true
       profiling: false
+
+    cors:
+      allowed_origins: "${CORS_ALLOWED_ORIGINS:http://localhost:8080,http://localhost:3000}"
+      allowed_methods: "GET,POST,PUT,DELETE,OPTIONS,PATCH"
+      allowed_headers: "Content-Type,Authorization,X-Requested-With,X-CSRF-Token"
+      exposed_headers: "Content-Length,X-CSRF-Token"
+      allow_credentials: true
+      max_age: 3600
 ```
 
 #### environments.prod
@@ -293,11 +301,19 @@ environments:
       swagger: false
       metrics: true
       profiling: false
+
+    cors:
+      allowed_origins: "${CORS_ALLOWED_ORIGINS:https://seudominio.com}"
+      allowed_methods: "GET,POST,PUT,DELETE,OPTIONS,PATCH"
+      allowed_headers: "Content-Type,Authorization,X-Requested-With,X-CSRF-Token"
+      exposed_headers: "Content-Length,X-CSRF-Token"
+      allow_credentials: true
+      max_age: 3600
 ```
 
 ---
 
-## Seleção de Ambiente
+## Selecao de Ambiente
 
 ### Via Variável de Ambiente
 
@@ -419,10 +435,10 @@ O GOTH suporta hot reload de segredos sem restart:
 
 ```bash
 # Ver status
-curl http://localhost:8080/api/secrets/status
+curl http://localhost:8080/api/v1/secrets/status
 
 # Forçar reload
-curl -X POST http://localhost:8080/api/secrets/reload
+curl -X POST http://localhost:8080/api/v1/secrets/reload
 
 # Rotacionar secret
 make secret-rotate SECRET=session_secret
